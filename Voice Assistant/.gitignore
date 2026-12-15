@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.env
+.venv/
+env/
+venv/
+ENV/
+comtypes_cache/
+Python/
+.pytest_cache/
+chat_history.json

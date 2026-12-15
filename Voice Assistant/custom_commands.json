@@ -1,0 +1,40 @@
+{
+  "commands": [
+    {
+      "trigger": "open notepad",
+      "action": "open_app",
+      "target": "notepad.exe",
+      "response": "Opening Notepad for you."
+    },
+    {
+      "trigger": "open calculator",
+      "action": "open_app",
+      "target": "calc.exe",
+      "response": "Opening Calculator."
+    },
+    {
+      "trigger": "open github",
+      "action": "open_url",
+      "target": "https://github.com",
+      "response": "Opening GitHub in your default browser."
+    },
+    {
+      "trigger": "open youtube",
+      "action": "open_url",
+      "target": "https://www.youtube.com",
+      "response": "Opening YouTube."
+    },
+    {
+      "trigger": "tell me a joke",
+      "action": "text_response",
+      "target": "Why do programmers prefer dark mode? Because light attracts bugs!",
+      "response": "Why do programmers prefer dark mode? Because light attracts bugs!"
+    },
+    {
+      "trigger": "who made you",
+      "action": "text_response",
+      "target": "I was created as an intelligent Python voice assistant equipped with natural language understanding and smart automation skills.",
+      "response": "I was created as an intelligent Python voice assistant equipped with natural language understanding and smart automation skills."
+    }
+  ]
+}
