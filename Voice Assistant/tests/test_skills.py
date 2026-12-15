@@ -74,6 +74,22 @@ class TestSkills(unittest.TestCase):
             if temp_file.exists():
                 temp_file.unlink()
 
+    def test_tts_thread_safety(self):
+        import threading
+        from src.speech.tts import TextToSpeech
+
+        spoken = []
+        tts = TextToSpeech()
+        tts.on_speak_start = lambda msg: spoken.append(msg)
+        try:
+            tts.speak("First utterance")
+            worker = threading.Thread(target=lambda: tts.speak("Worker utterance"))
+            worker.start()
+            worker.join(timeout=5.0)
+            self.assertEqual(spoken, ["First utterance", "Worker utterance"])
+        finally:
+            tts.close()
+
 
 if __name__ == "__main__":
     unittest.main()

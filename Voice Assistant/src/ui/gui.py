@@ -40,7 +40,9 @@ class VoiceAssistantGUI:
         self.assistant.on_message_callback = self._on_assistant_message
 
         self._build_ui()
-        self._append_message("assistant", f"Hello! I am {assistant.assistant_name}. How can I assist you today?")
+        welcome_msg = f"Hello! I am {assistant.assistant_name}. How can I assist you today?"
+        self._append_message("assistant", welcome_msg)
+        self.assistant.tts.speak(welcome_msg, async_mode=True)
 
     def _build_ui(self):
         # 1. Header Frame
