@@ -194,6 +194,7 @@ class TestAdvancedGUI(unittest.TestCase):
         self.app.length_var.set("4")
         self.app.generate_and_display(auto_copy=False)
         self.assertTrue(self.app.status_is_error)
+        self.assertEqual(self.app.password_var.get(), "")
         self.assertIn("at least 8", self.app.status_var.get())
 
         self.app.length_var.set("12")
@@ -203,6 +204,7 @@ class TestAdvancedGUI(unittest.TestCase):
         self.app.symbols_var.set(False)
         self.app.generate_and_display(auto_copy=False)
         self.assertTrue(self.app.status_is_error)
+        self.assertEqual(self.app.password_var.get(), "")
         self.assertIn("at least 2", self.app.status_var.get())
 
     def test_copy_button_and_clear_history(self) -> None:

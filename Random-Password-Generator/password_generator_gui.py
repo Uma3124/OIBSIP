@@ -81,13 +81,17 @@ class PasswordGeneratorApp:
         self._build_length_section(container)
         self._build_options_section(container)
         self._build_output_section(container)
-        self._build_strength_section(container)
-        self._build_history_section(container)
 
         self.status_label = ttk.Label(
-            container, textvariable=self.status_var, foreground="#0f766e"
+            container,
+            textvariable=self.status_var,
+            foreground="#0f766e",
+            font=("Segoe UI", 9, "bold"),
         )
-        self.status_label.pack(anchor=tk.W, pady=(10, 0))
+        self.status_label.pack(anchor=tk.W, pady=(0, 8))
+
+        self._build_strength_section(container)
+        self._build_history_section(container)
 
         self.root.bind("<Return>", lambda _event: self.generate_and_display())
 
@@ -315,12 +319,20 @@ class PasswordGeneratorApp:
         for item in self.history:
             self.history_listbox.insert(tk.END, item)
 
+    def _clear_strength_display(self) -> None:
+        self._last_strength = None
+        self.strength_text_var.set("Strength: --")
+        self.strength_label.configure(foreground="#475569")
+        self._redraw_strength_bar()
+
     def generate_and_display(self, *, auto_copy: bool = True) -> None:
         """Validate options, generate password, update UI/history, and copy."""
         try:
             options = self._read_options()
             password = generate_secure_password(options)
         except ValueError as err:
+            self.password_var.set("")
+            self._clear_strength_display()
             self._set_status(str(err), is_error=True)
             return
 
